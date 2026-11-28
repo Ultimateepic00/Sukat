@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same look as before (Material Light, no action bar). Only the window background is set, so the first frame is not white. -->
+    <style name="Theme.Sukat" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/win_bg</item>
+    </style>
+</resources>

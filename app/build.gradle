@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'com.recmute.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.recmute.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 12
+        versionName "1.0.0-sukat"
+    }
+    // Optional release signing. Create keystore.properties (git-ignored) next to this
+    // project's root build.gradle with storeFile, storePassword, keyAlias, keyPassword.
+    // Without that file, assembleRelease still builds an UNSIGNED apk and
+    // assembleDebug works as usual with the standard debug key.
+    def ksFile = rootProject.file('keystore.properties')
+    if (ksFile.exists()) {
+        def ks = new Properties()
+        ksFile.withInputStream { ks.load(it) }
+        signingConfigs {
+            release {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.release } }
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.11.1'
+    testImplementation 'androidx.test:core:1.5.0'
+}
